@@ -1,0 +1,26 @@
+# Control Center site. In Netlify set "Base directory" = apps/admin (the commands below run from there).
+[build]
+  command = "cd ../.. && npm ci && npm run build:admin"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Demo bundle only: the Display Client is served under /display-app/ when built with build:demo.
+[[redirects]]
+  from = "/display-app/*"
+  to = "/display-app/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data: blob: https://*.supabase.co; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'"

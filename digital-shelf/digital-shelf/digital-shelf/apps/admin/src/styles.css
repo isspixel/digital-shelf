@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* Digital Shelf Control Center theme. Tokens keep their names so every page inherits the new palette. */
+@theme {
+  --color-navy-950: #09111f;
+  --color-navy-900: #0d1a2f;
+  --color-navy-800: #162844;
+  --color-navy-700: #22385c;
+  --color-navy-300: #9fb2cf;
+  --color-navy-200: #c9d6e8;
+
+  --color-charcoal-950: #0b1322;
+  --color-charcoal-50: #f6f8fb;
+  --color-charcoal-100: #eceff5;
+  --color-charcoal-200: #dde3ec;
+  --color-charcoal-900: #0f1b30;
+  --color-charcoal-850: #14233c;
+  --color-charcoal-800: #1c2d4a;
+  --color-charcoal-700: #2c3c5a;
+  --color-charcoal-600: #46556f;
+  --color-charcoal-400: #7a879c;
+  --color-charcoal-300: #a6b0c1;
+
+  --color-paper: #f3f5f9;
+  --color-accent: #2c63d3;
+  --color-accent-soft: #e6eefc;
+  --color-warn: #9a6512;
+  --color-warn-soft: #fbf1dc;
+  --color-danger: #b23a3a;
+  --color-danger-soft: #fbe7e7;
+  --color-ok: #23764a;
+  --color-ok-soft: #e0f3e8;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shadow-card: 0 1px 2px rgb(15 27 48 / 0.04), 0 4px 16px -6px rgb(15 27 48 / 0.08);
+  --shadow-pop: 0 24px 60px -12px rgb(9 17 31 / 0.35);
+}
+
+html, body, #root { height: 100%; }
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background: var(--color-paper);
+  color: var(--color-charcoal-900);
+  text-rendering: optimizeLegibility;
+}
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Keyboard focus: a clear two-tone ring that works on light and navy surfaces. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.on-navy:focus-visible { outline-color: #8fb3f5; }
+
+.fade-in { animation: fadeIn 200ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pop-in { animation: popIn 220ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+.busy-bar { background: linear-gradient(90deg, transparent, var(--color-accent), transparent); background-size: 200% 100%; animation: slide 1.2s linear infinite; }
+@keyframes slide { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.skeleton { background: linear-gradient(90deg, var(--color-charcoal-100) 25%, #f7f9fc 50%, var(--color-charcoal-100) 75%); background-size: 200% 100%; animation: slide 1.4s linear infinite; border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
