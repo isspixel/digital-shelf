@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal-950: #0d0f11;
+  --color-charcoal-50: #f7f8f9;
+  --color-charcoal-100: #eef0f2;
+  --color-charcoal-200: #dfe3e7;
+  --color-charcoal-900: #14171a;
+  --color-charcoal-850: #1a1e22;
+  --color-charcoal-800: #22272c;
+  --color-charcoal-700: #2e343b;
+  --color-charcoal-600: #3f464f;
+  --color-charcoal-400: #8a939d;
+  --color-charcoal-300: #aab2bb;
+  --color-paper: #f5f6f8;
+  --color-accent: #1f6f6b;
+  --color-accent-soft: #e3f0ef;
+  --color-warn: #9a6a12;
+  --color-warn-soft: #f7efdc;
+  --color-danger: #a13a3a;
+  --color-danger-soft: #f7e4e4;
+  --color-ok: #2d6a43;
+  --color-ok-soft: #e2f1e7;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+.tabular { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.fade-in { animation: fadeIn 180ms ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } }

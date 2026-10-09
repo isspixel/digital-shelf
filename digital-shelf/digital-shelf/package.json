@@ -1,0 +1,25 @@
+{
+  "name": "digital-shelf",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "test": "npm run test -w @digital-shelf/shared",
+    "typecheck": "npm run typecheck -w @digital-shelf/shared && npm run typecheck -w @digital-shelf/admin && npm run typecheck -w @digital-shelf/display",
+    "dev:admin": "npm run dev -w @digital-shelf/admin",
+    "dev:display": "npm run dev -w @digital-shelf/display",
+    "build:admin": "npm run build -w @digital-shelf/admin",
+    "build:display": "npm run build -w @digital-shelf/display",
+    "build": "npm run build:admin && npm run build:display",
+    "build:demo": "node scripts/build-demo.mjs",
+    "dev:demo": "concurrently -n display,admin \"npm run dev:display\" \"npm run dev:admin\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}
